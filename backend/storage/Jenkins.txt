@@ -1,0 +1,27 @@
+CLONE JOB IN JENKINS:
+(repo from GitHub)
+add parameter
+ ---> String parameter ----> key:FName/LName, value: isha/bhandari
+build steps:
+execute shell:
+echo $ FName LName
+
+ ---> choice parameter ----> gender
+built with parameter
+
+
+Practical 3 - Simple Scheduled Job
+1.In job configuration: Enable: Build periodically
+Day of week (0-7) -> Sunday = 0 or 7 ---->4th star
+Month(1-12) ---> 3rd star
+hour(0-23) ---> 2nd star
+minute(0-59) ---> 1st star
+
+2. add build step: echo "Automatic Build Running"
+
+Triggers
+--->Build periodically --> schedule---> (1min) (space)*****
+---> Full SCM ---> schedule---> (1min) *****
+
+email to developer:
+google acc --> security and sign in -->(email?) acc pw -->

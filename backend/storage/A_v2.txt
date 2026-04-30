@@ -1,0 +1,63 @@
+
+import java.util.*;
+
+public class ChefInstructions {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int N = sc.nextInt(); 
+        sc.nextLine();  
+        
+        sc.nextLine();  
+        String[] shuffled = new String[N];
+        for (int i = 0; i < N; i++) {
+            shuffled[i] = sc.nextLine().trim();
+        }
+        
+        sc.nextLine();
+        String[] original = new String[N];
+        for (int i = 0; i < N; i++) {
+            original[i] = sc.nextLine().trim();
+        }
+
+        Map<String, Integer> originalMap = new HashMap<>();
+        for (int i = 0; i < N; i++) {
+            originalMap.put(original[i], i);
+        }
+
+        int[] mappedPositions = new int[N];
+        for (int i = 0; i < N; i++) {
+            mappedPositions[i] = originalMap.get(shuffled[i]);
+        }
+
+        int longestSubsequenceLength = longestIncreasingSubsequence(mappedPositions);
+
+        int minOperations = N - longestSubsequenceLength;
+        
+        System.out.println(minOperations);
+    }
+
+    public static int longestIncreasingSubsequence(int[] arr) {
+        int N = arr.length;
+        int[] dp = new int[N];
+        
+        Arrays.fill(dp, 1);
+        
+        for (int i = 1; i < N; i++) {
+            for (int j = 0; j < i; j++) {
+                if (arr[i] > arr[j]) {
+                    dp[i] = Math.max(dp[i], dp[j] + 1);
+                }
+            }
+        }
+
+        int maxLength = 0;
+        for (int i = 0; i < N; i++) {
+            maxLength = Math.max(maxLength, dp[i]);
+        }
+        
+        return maxLength;
+    }
+}
+
+
