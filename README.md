@@ -27,7 +27,8 @@ A full-stack cloud storage application that allows users to securely upload, sto
 
 ### Frontend
 
-* React
+* HTML
+* CSS
 
 ### Backend
 
